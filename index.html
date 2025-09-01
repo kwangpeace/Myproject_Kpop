@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K팝 소개 - 한국 대중음악의 세계</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'korea-red': '#CD2E3A',
+                        'korea-blue': '#0047A0',
+                        'korea-black': '#000000',
+                        'glass-white': 'rgba(255, 255, 255, 0.1)',
+                        'glass-border': 'rgba(255, 255, 255, 0.2)',
+                        'glass-shadow': 'rgba(0, 0, 0, 0.1)'
+                    },
+                    fontFamily: {
+                        'korean': ['Noto Sans KR', 'Malgun Gothic', '맑은 고딕', 'sans-serif']
+                    },
+                    backdropBlur: {
+                        'xs': '2px',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'fade-in': 'fadeIn 1s ease-out',
+                        'fade-in-up': 'fadeInUp 1s ease-out',
+                        'fade-in-left': 'fadeInLeft 1s ease-out',
+                        'fade-in-right': 'fadeInRight 1s ease-out',
+                        'scale-in': 'scaleIn 0.8s ease-out',
+                        'bounce-in': 'bounceIn 1s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(205, 46, 58, 0.5)' },
+                            '100%': { boxShadow: '0 0 40px rgba(205, 46, 58, 0.8)' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(50px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        fadeInUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        fadeInLeft: {
+                            '0%': { transform: 'translateX(-30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        },
+                        fadeInRight: {
+                            '0%': { transform: 'translateX(30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        bounceIn: {
+                            '0%': { transform: 'scale(0.3)', opacity: '0' },
+                            '50%': { transform: 'scale(1.05)' },
+                            '70%': { transform: 'scale(0.9)' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-button {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .korea-gradient {
+            background: linear-gradient(135deg, #CD2E3A 0%, #0047A0 50%, #000000 100%);
+        }
+        
+        .korea-text {
+            background: linear-gradient(135deg, #CD2E3A, #0047A0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        /* 애니메이션 초기 상태 */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 지연 애니메이션 */
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+        .delay-500 { transition-delay: 0.5s; }
+        .delay-600 { transition-delay: 0.6s; }
+        .delay-700 { transition-delay: 0.7s; }
+        .delay-800 { transition-delay: 0.8s; }
+        
+        .flag-container {
+            position: relative;
+            width: 120px;
+            height: 80px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .flag-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 스트래거 애니메이션을 위한 클래스 */
+        .stagger-animation > * {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .stagger-animation.visible > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-animation.visible > *:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-animation.visible > *:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-animation.visible > *:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-animation.visible > *:nth-child(4) { transition-delay: 0.4s; }
+        .stagger-animation.visible > *:nth-child(5) { transition-delay: 0.5s; }
+        .stagger-animation.visible > *:nth-child(6) { transition-delay: 0.6s; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900 min-h-screen font-korean text-gray-100 overflow-x-hidden relative">
+    <!-- Background Elements with Glassmorphism -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-korea-red/20 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute top-40 right-20 w-96 h-96 bg-korea-blue/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-20 left-1/3 w-80 h-80 bg-korea-red/20 rounded-full blur-3xl animate-float" style="animation-delay: 4s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-96 h-96 bg-korea-blue/10 rounded-full blur-3xl animate-pulse-slow"></div>
+    </div>
+
+    <!-- Navigation with Glassmorphism -->
+    <nav class="relative z-50 py-6 px-6 animate-on-scroll">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass-effect rounded-2xl p-4 flex justify-between items-center">
+                <div class="text-2xl font-bold korea-text">🎵 K-POP</div>
+                <div class="hidden md:flex space-x-8 text-sm">
+                    <a href="#about" class="hover:text-korea-red transition-colors duration-300">소개</a>
+                    <a href="#features" class="hover:text-korea-red transition-colors duration-300">특징</a>
+                    <a href="#history" class="hover:text-korea-red transition-colors duration-300">역사</a>
+                    <a href="#impact" class="hover:text-korea-red transition-colors duration-300">문화영향</a>
+                    <a href="#challenges" class="hover:text-korea-red transition-colors duration-300">도전과제</a>
+                    <a href="#future" class="hover:text-korea-red transition-colors duration-300">미래</a>
+                    <a href="#news" class="hover:text-korea-red transition-colors duration-300">최신소식</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Korean Flag -->
+    <section class="relative z-40 text-center py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <!-- Korean Flag -->
+            <div class="flag-container mb-8 animate-on-scroll delay-200">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg" 
+                     alt="대한민국 국기" 
+                     title="대한민국 국기 - 위키미디어 커먼스">
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold mb-8 korea-text animate-glow animate-on-scroll delay-400">
+                K팝 소개
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-12 leading-relaxed max-w-3xl mx-auto animate-on-scroll delay-600">
+                한국 대중음악의 세계로 여러분을 초대합니다<br>
+                <span class="text-korea-red font-medium">혁신과 창의성이 만나는 음악 문화</span>
+            </p>
+            
+                         <div class="flex flex-col sm:flex-row gap-4 justify-center animate-on-scroll delay-800">
+                 <a href="music.html" class="glass-button px-8 py-4 rounded-full font-semibold hover:bg-korea-red/20 hover:border-korea-red/50 transition-all duration-300 transform hover:scale-105 inline-flex items-center justify-center">
+                     🎵 음악 듣기
+                 </a>
+                 <button class="glass-button px-8 py-4 rounded-full font-semibold hover:bg-korea-blue/20 hover:border-korea-blue/50 transition-all duration-300 transform hover:scale-105">
+                     📖 더 알아보기
+                 </button>
+             </div>
+        </div>
+    </section>
+
+    <!-- About Section with Glassmorphism -->
+    <section id="about" class="relative z-30 py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 korea-text animate-on-scroll">🌟 K팝이란?</h2>
+                <p class="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed animate-on-scroll delay-200">
+                    K팝(Korean Pop)은 한국의 대중음악을 의미하며, 전 세계적으로 사랑받는 문화 현상입니다. 
+                    독특한 음악성, 화려한 퍼포먼스, 그리고 창의적인 콘텐츠로 전 세계 팬들의 마음을 사로잡고 있습니다.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16 stagger-animation">
+                <div class="glass-card text-center p-8 rounded-2xl card-hover">
+                    <div class="text-6xl mb-4">🎤</div>
+                    <h3 class="text-2xl font-bold mb-4 text-korea-red">음악성</h3>
+                    <p class="text-gray-300">다양한 장르의 융합과 완벽한 하모니</p>
+                </div>
+                <div class="glass-card text-center p-8 rounded-2xl card-hover">
+                    <div class="text-6xl mb-4">💃</div>
+                    <h3 class="text-2xl font-bold mb-4 text-korea-blue">퍼포먼스</h3>
+                    <p class="text-gray-300">정교하고 동기화된 안무와 무대 연출</p>
+                </div>
+                <div class="glass-card text-center p-8 rounded-2xl card-hover">
+                    <div class="text-6xl mb-4">🌍</div>
+                    <h3 class="text-2xl font-bold mb-4 text-korea-red">글로벌</h3>
+                    <p class="text-gray-300">전 세계를 사로잡는 문화 현상</p>
+                </div>
+            </div>
+
+            <!-- 상세 설명 추가 -->
+            <div class="glass-card p-8 rounded-2xl animate-on-scroll delay-400">
+                <h3 class="text-2xl font-bold mb-6 text-center korea-text">K팝의 정의와 특징</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3 text-korea-red">🎵 음악적 정의</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            K-pop은 한국의 대중음악을 의미하는 용어로, 1990년대부터 시작된 현대적인 한국 대중음악을 지칭합니다. 
+                            팝, 힙합, R&B, 일렉트로닉, 록 등 다양한 장르를 융합한 혼합 음악 형태를 특징으로 합니다.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed">
+                            강력한 비트, 중독성 있는 멜로디, 완벽한 하모니, 그리고 한국어와 영어를 혼용한 가사가 특징입니다.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3 text-korea-blue">💫 문화적 현상</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            K-pop은 단순한 음악 장르를 넘어서 한국의 문화를 전 세계에 전파하는 한류(Korean Wave)의 핵심 요소입니다.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed">
+                            독특한 패션 스타일, 열정적인 팬덤 문화, 그리고 디지털 앨범과 뮤직비디오를 통한 글로벌 시장 진출이 특징입니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section with Glassmorphism -->
+    <section id="features" class="relative z-30 py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 korea-text animate-on-scroll">✨ K팝의 특징</h2>
+                <p class="text-xl text-gray-300 animate-on-scroll delay-200">K팝만의 독특한 매력과 특징들을 소개합니다</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 xl:grid-cols-3 gap-8 stagger-animation">
+                <!-- Feature Card 1 -->
+                <div class="glass-card p-8 rounded-2xl card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-korea-red to-korea-blue rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🎤</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-korea-red">음악적 특징</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        K팝은 다양한 장르를 융합한 혼합 음악으로, 팝, 힙합, R&B, 일렉트로닉, 록 등 여러 장르의 요소를 포함합니다. 
+                        강력한 비트, 중독성 있는 멜로디, 그리고 완벽한 하모니가 특징입니다.
+                    </p>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div class="glass-card p-8 rounded-2xl card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-korea-blue to-korea-red rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">💃</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-korea-blue">퍼포먼스</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        K팝의 가장 큰 특징 중 하나는 정교하고 동기화된 안무입니다. 
+                        그룹 멤버들이 하나의 팀처럼 움직이며 완벽한 퍼포먼스를 선보입니다.
+                    </p>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div class="glass-card p-8 rounded-2xl card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-korea-red to-korea-blue rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🎭</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-korea-red">아이돌 시스템</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        K팝은 체계적인 아이돌 육성 시스템을 가지고 있습니다. 
+                        연습생들이 수년간 훈련을 받아 가수, 댄서, 연기자로서의 역량을 키웁니다.
+                    </p>
+                </div>
+
+                <!-- Feature Card 4 -->
+                <div class="glass-card p-8 rounded-2xl card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-korea-blue to-korea-red rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🌍</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-korea-blue">글로벌 영향력</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        BTS, BLACKPINK, TWICE 등 세계적인 K팝 그룹들이 등장하며 
+                        K팝은 전 세계 음악 시장에서 중요한 위치를 차지하게 되었습니다.
+                    </p>
+                </div>
+
+                <!-- Feature Card 5 -->
+                <div class="glass-card p-8 rounded-2xl card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-korea-red to-korea-blue rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🎨</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-korea-red">콘텐츠 다양성</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        K팝은 음악뿐만 아니라 뮤직비디오, 리얼리티 쇼, 팬미팅 등 
+                        다양한 콘텐츠를 통해 팬들과의 소통을 중요시합니다.
+                    </p>
+                </div>
+
+                <!-- Feature Card 6 -->
+                <div class="glass-card p-8 rounded-2xl card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-korea-blue to-korea-red rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🎵</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-korea-blue">음악 산업</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        K팝은 한국 음악 산업의 핵심 동력으로, 
+                        음원 판매, 앨범 판매, 콘서트, 상품 판매 등 다양한 수익 모델을 가지고 있습니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 추가 특징 섹션 -->
+            <div class="mt-16 glass-card p-8 rounded-2xl animate-on-scroll delay-300">
+                <h3 class="text-2xl font-bold mb-6 text-center korea-text">🎯 K팝의 핵심 요소</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">🎭</div>
+                        <h4 class="font-semibold mb-2 text-korea-red">아이돌 문화</h4>
+                        <p class="text-sm text-gray-400">완벽한 이미지와 다재다능한 역량</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">💎</div>
+                        <h4 class="font-semibold mb-2 text-korea-blue">팬덤 문화</h4>
+                        <p class="text-sm text-gray-400">열정적이고 조직적인 팬 활동</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">🌐</div>
+                        <h4 class="font-semibold mb-2 text-korea-red">디지털 전략</h4>
+                        <p class="text-sm text-gray-400">소셜미디어와 온라인 마케팅</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">🎪</div>
+                        <h4 class="font-semibold mb-2 text-korea-blue">엔터테인먼트</h4>
+                        <p class="text-sm text-gray-400">음악과 쇼를 결합한 종합 예술</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section with Glassmorphism -->
+    <section id="history" class="relative z-30 py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 korea-text animate-on-scroll">📅 K팝의 역사</h2>
+                <p class="text-xl text-gray-300 animate-on-scroll delay-200">K팝의 발전 과정을 연대별로 살펴보세요</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 stagger-animation">
+                <div class="glass-card text-center p-6 card-hover">
+                    <div class="text-4xl font-bold text-korea-red mb-3">1990년대</div>
+                    <div class="text-lg font-semibold text-korea-blue mb-2">K팝의 시작</div>
+                    <p class="text-gray-400 text-sm">서태지와 아이들, H.O.T 등이 등장하며 한국 대중음악의 새로운 장을 열었습니다.</p>
+                </div>
+                
+                <div class="glass-card text-center p-6 card-hover">
+                    <div class="text-4xl font-bold text-korea-blue mb-3">2000년대</div>
+                    <div class="text-lg font-semibold text-korea-red mb-2">아이돌 시스템 확립</div>
+                    <p class="text-gray-400 text-sm">SM, JYP, YG 등 대형 기획사들이 체계적인 아이돌 육성 시스템을 구축했습니다.</p>
+                </div>
+                
+                <div class="glass-card text-center p-6 card-hover">
+                    <div class="text-4xl font-bold text-korea-red mb-3">2010년대</div>
+                    <div class="text-lg font-semibold text-korea-blue mb-2">글로벌 진출 본격화</div>
+                    <p class="text-gray-400 text-sm">BTS, BLACKPINK 등이 세계 무대에 진출하며 K팝의 글로벌 영향력이 확대되었습니다.</p>
+                </div>
+                
+                <div class="glass-card text-center p-6 card-hover">
+                    <div class="text-4xl font-bold text-korea-blue mb-3">2020년대</div>
+                    <div class="text-lg font-semibold text-korea-red mb-2">세계 음악 시장 주도</div>
+                    <p class="text-gray-400 text-sm">K팝이 세계 음악 시장의 메인스트림으로 자리잡으며 문화적 영향력을 높였습니다.</p>
+                </div>
+            </div>
+
+            <!-- 상세 역사 정보 -->
+            <div class="mt-16 glass-card p-8 rounded-2xl animate-on-scroll delay-400">
+                <h3 class="text-2xl font-bold mb-6 text-center korea-text">📚 K팝 발전의 주요 계기</h3>
+                <div class="space-y-6">
+                    <div class="border-l-4 border-korea-red pl-6">
+                        <h4 class="text-lg font-semibold mb-2 text-korea-red">1992년 - 서태지와 아이들 데뷔</h4>
+                        <p class="text-gray-300">한국 대중음악에 랩과 힙합을 도입하여 새로운 음악 스타일의 기반을 마련했습니다.</p>
+                    </div>
+                    <div class="border-l-4 border-korea-blue pl-6">
+                        <h4 class="text-lg font-semibold mb-2 text-korea-blue">1996년 - H.O.T 데뷔</h4>
+                        <p class="text-gray-300">아이돌 그룹의 전형을 확립하고 대중음악의 상업적 성공을 이끌었습니다.</p>
+                    </div>
+                    <div class="border-l-4 border-korea-red pl-6">
+                        <h4 class="text-lg font-semibold mb-2 text-korea-red">2000년대 - 보아, 동방신기</h4>
+                        <p class="text-gray-300">일본 시장 진출을 통해 아시아권에서 K팝의 인지도를 높였습니다.</p>
+                    </div>
+                    <div class="border-l-4 border-korea-blue pl-6">
+                        <h4 class="text-lg font-semibold mb-2 text-korea-blue">2010년대 - BTS, BLACKPINK</h4>
+                        <p class="text-gray-300">빌보드 차트 진입과 월드투어를 통해 전 세계적으로 K팝의 영향력을 확대했습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultural Impact Section -->
+    <section id="impact" class="relative z-30 py-20 px-6 bg-gradient-to-r from-slate-800/20 to-purple-800/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 korea-text animate-on-scroll">🌍 K팝의 문화적 영향</h2>
+                <p class="text-xl text-gray-300 animate-on-scroll delay-200">전 세계에 미치는 K팝의 문화적 파급효과</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8 stagger-animation">
+                <div class="glass-card p-8 rounded-2xl card-hover">
+                    <h3 class="text-2xl font-bold mb-6 text-korea-red">🎵 음악 산업의 변화</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-korea-blue mr-2">•</span>
+                            <span>글로벌 음악 시장에서 한국의 위상 상승</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-blue mr-2">•</span>
+                            <span>디지털 음원과 뮤직비디오의 새로운 표준 제시</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-blue mr-2">•</span>
+                            <span>팬덤 문화와 소셜미디어 마케팅의 혁신</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-blue mr-2">•</span>
+                            <span>아이돌 육성 시스템의 글로벌 확산</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="glass-card p-8 rounded-2xl card-hover">
+                    <h3 class="text-2xl font-bold mb-6 text-korea-blue">🌏 한류 문화의 확산</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-korea-red mr-2">•</span>
+                            <span>한국어와 한국 문화에 대한 글로벌 관심 증가</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-red mr-2">•</span>
+                            <span>한국 패션, 뷰티, 음식 문화의 세계적 인기</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-red mr-2">•</span>
+                            <span>한국 관광 산업의 활성화</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-red mr-2">•</span>
+                            <span>문화 교류와 상호 이해 증진</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 글로벌 성과 통계 -->
+            <div class="mt-16 glass-card p-8 rounded-2xl animate-on-scroll delay-300">
+                <h3 class="text-2xl font-bold mb-8 text-center korea-text">📊 K팝의 글로벌 성과</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-korea-red mb-2">100+</div>
+                        <div class="text-gray-400">국가에서 K팝 인기</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-korea-blue mb-2">500M+</div>
+                        <div class="text-gray-400">글로벌 팬덤 규모</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-korea-red mb-2">$10B+</div>
+                        <div class="text-gray-400">연간 산업 규모</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-korea-blue mb-2">50+</div>
+                        <div class="text-gray-400">글로벌 차트 진입</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Criticism and Challenges Section -->
+    <section id="challenges" class="relative z-30 py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 korea-text animate-on-scroll">⚠️ K팝의 도전과 과제</h2>
+                <p class="text-xl text-gray-300 animate-on-scroll delay-200">K팝이 직면한 현실과 해결 방안</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8 stagger-animation">
+                <div class="glass-card p-8 rounded-2xl card-hover">
+                    <h3 class="text-2xl font-bold mb-6 text-korea-red">🎭 아티스트의 도전</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-korea-blue mr-2">•</span>
+                            <span>짧은 활동 기간과 높은 경쟁 압박</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-blue mr-2">•</span>
+                            <span>과도한 연습과 스케줄로 인한 건강 문제</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-blue mr-2">•</span>
+                            <span>개인적 자유와 프라이버시의 제한</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-blue mr-2">•</span>
+                            <span>아이돌 이미지 유지의 부담</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="glass-card p-8 rounded-2xl card-hover">
+                    <h3 class="text-2xl font-bold mb-6 text-korea-blue">🏭 산업적 과제</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-korea-red mr-2">•</span>
+                            <span>선정성 논란과 규제 압박</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-red mr-2">•</span>
+                            <span>표절 문제와 저작권 분쟁</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-red mr-2">•</span>
+                            <span>기획사와 아티스트 간의 불균형한 권력 관계</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-red mr-2">•</span>
+                            <span>지속 가능한 수익 모델의 필요성</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 해결 방안 -->
+            <div class="mt-16 glass-card p-8 rounded-2xl animate-on-scroll delay-400">
+                <h3 class="text-2xl font-bold mb-6 text-center korea-text">💡 해결 방안과 미래 전망</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">🤝</div>
+                        <h4 class="font-semibold mb-2 text-korea-red">아티스트 권리 보호</h4>
+                        <p class="text-sm text-gray-400">공정한 계약과 권리 보호 시스템 구축</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">🎨</div>
+                        <h4 class="font-semibold mb-2 text-korea-blue">창작 환경 개선</h4>
+                        <p class="text-sm text-gray-400">건강한 창작 환경과 지속 가능한 시스템</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">🌱</div>
+                        <h4 class="font-semibold mb-2 text-korea-red">다양성 확보</h4>
+                        <p class="text-sm text-gray-400">다양한 장르와 스타일의 수용</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Section with Glassmorphism -->
+    <section id="future" class="relative z-30 py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 korea-text animate-on-scroll">🚀 K팝의 미래</h2>
+                <p class="text-xl text-gray-300 animate-on-scroll delay-200">K팝의 지속적인 발전과 혁신의 방향</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8 mb-16 stagger-animation">
+                <div class="glass-card p-8 rounded-2xl card-hover">
+                    <h3 class="text-2xl font-bold mb-6 text-korea-red">🎵 음악적 발전</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-korea-blue mr-2">•</span>
+                            <span>AI와 머신러닝을 활용한 음악 제작</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-blue mr-2">•</span>
+                            <span>더욱 다양한 장르와 스타일의 실험</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-blue mr-2">•</span>
+                            <span>글로벌 아티스트와의 협업 확대</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-blue mr-2">•</span>
+                            <span>전통 음악과의 융합 시도</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="glass-card p-8 rounded-2xl card-hover">
+                    <h3 class="text-2xl font-bold mb-6 text-korea-blue">🌐 기술적 혁신</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-korea-red mr-2">•</span>
+                            <span>메타버스와 가상현실 콘서트</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-red mr-2">•</span>
+                            <span>블록체인 기반 음원 거래 시스템</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-red mr-2">•</span>
+                            <span>5G와 IoT를 활용한 인터랙티브 공연</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-korea-red mr-2">•</span>
+                            <span>인공지능 팬 서비스</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 미래 트렌드 -->
+            <div class="glass-card p-12 rounded-3xl card-hover animate-on-scroll delay-300">
+                <div class="text-center mb-8">
+                    <div class="text-6xl mb-4">🎉</div>
+                    <h3 class="text-2xl font-bold mb-4 korea-text">K팝의 지속 가능한 성장</h3>
+                    <p class="text-xl text-gray-300 leading-relaxed">
+                        K팝은 계속해서 혁신과 창의성을 추구하며 전 세계 음악 문화에 새로운 바람을 불어넣고 있습니다. 
+                        앞으로도 더욱 다양한 장르와 스타일로 발전해 나갈 것으로 기대됩니다.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 stagger-animation">
+                    <div class="text-center p-4 glass-effect rounded-xl">
+                        <div class="text-3xl mb-2">🤖</div>
+                        <div class="font-semibold text-korea-red">AI 음악</div>
+                        <div class="text-sm text-gray-400">인공지능 활용</div>
+                    </div>
+                    <div class="text-center p-4 glass-effect rounded-xl">
+                        <div class="text-3xl mb-2">🌍</div>
+                        <div class="font-semibold text-korea-blue">메타버스</div>
+                        <div class="text-sm text-gray-400">가상 공간</div>
+                    </div>
+                    <div class="text-center p-4 glass-effect rounded-xl">
+                        <div class="text-3xl mb-2">🤝</div>
+                        <div class="font-semibold text-korea-red">글로벌 콜라보</div>
+                        <div class="text-sm text-gray-400">세계적 협업</div>
+                    </div>
+                    <div class="text-center p-4 glass-effect rounded-xl">
+                        <div class="text-3xl mb-2">📱</div>
+                        <div class="font-semibold text-korea-blue">뉴미디어</div>
+                        <div class="text-sm text-gray-400">새로운 플랫폼</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest K-pop News Section -->
+    <section id="news" class="relative z-30 py-20 px-6 bg-gradient-to-r from-slate-800/20 to-purple-800/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 korea-text animate-on-scroll">📰 K팝 최신 소식</h2>
+                <p class="text-xl text-gray-300 animate-on-scroll delay-200">최신 K팝 트렌드와 소식을 확인해보세요</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 xl:grid-cols-3 gap-8 stagger-animation">
+                <!-- News Card 1 -->
+                <div class="glass-card p-8 rounded-2xl card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-korea-red to-korea-blue rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🎵</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="px-3 py-1 bg-korea-red/20 text-korea-red text-sm rounded-full font-medium">신곡 발매</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-korea-red">BTS 지민, 솔로 앨범 'FACE' 발매</h3>
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        BTS 지민이 솔로 앨범 'FACE'를 발매하여 전 세계 팬들의 뜨거운 관심을 받고 있습니다. 
+                        타이틀곡 'Like Crazy'가 글로벌 차트에서 높은 순위를 기록하고 있습니다.
+                    </p>
+                    <div class="text-sm text-gray-400">2024년 3월</div>
+                </div>
+
+                <!-- News Card 2 -->
+                <div class="glass-card p-8 rounded-2xl card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-korea-blue to-korea-red rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🌍</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="px-3 py-1 bg-korea-blue/20 text-korea-blue text-sm rounded-full font-medium">글로벌 성과</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-korea-blue">BLACKPINK, 월드투어 성공적 완료</h3>
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        BLACKPINK가 월드투어를 성공적으로 완료하며 전 세계 150만 명의 팬들과 만났습니다. 
+                        아시아, 유럽, 북미 등 전 세계 주요 도시에서 열린 공연이 큰 호응을 얻었습니다.
+                    </p>
+                    <div class="text-sm text-gray-400">2024년 2월</div>
+                </div>
+
+                <!-- News Card 3 -->
+                <div class="glass-card p-8 rounded-2xl card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-korea-red to-korea-blue rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🏆</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="px-3 py-1 bg-korea-red/20 text-korea-red text-sm rounded-full font-medium">수상 소식</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-korea-red">NewJeans, 빌보드 뮤직 어워드 수상</h3>
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        NewJeans가 빌보드 뮤직 어워드에서 'Top K-Pop Album' 부문을 수상했습니다. 
+                        데뷔 앨범 'New Jeans'의 뛰어난 음악성과 글로벌 인지도를 인정받았습니다.
+                    </p>
+                    <div class="text-sm text-gray-400">2024년 1월</div>
+                </div>
+
+                <!-- News Card 4 -->
+                <div class="glass-card p-8 rounded-2xl card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-korea-blue to-korea-red rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🎬</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="px-3 py-1 bg-korea-blue/20 text-korea-blue text-sm rounded-full font-medium">콘텐츠 확장</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-korea-blue">TWICE, 리얼리티 쇼 'TIME TO TWICE' 시즌 2</h3>
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        TWICE가 리얼리티 쇼 'TIME TO TWICE' 시즌 2를 공개하여 팬들과의 소통을 강화했습니다. 
+                        멤버들의 일상과 다양한 활동 모습을 담아 큰 사랑을 받고 있습니다.
+                    </p>
+                    <div class="text-sm text-gray-400">2024년 3월</div>
+                </div>
+
+                <!-- News Card 5 -->
+                <div class="glass-card p-8 rounded-2xl card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-korea-red to-korea-blue rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">💎</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="px-3 py-1 bg-korea-red/20 text-korea-red text-sm rounded-full font-medium">신인 그룹</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-korea-red">IVE, 'I AM'으로 컴백</h3>
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        IVE가 새 앨범 'I AM'으로 컴백하여 강력한 퍼포먼스와 중독성 있는 음악으로 
+                        K팝 팬들의 마음을 사로잡았습니다. 글로벌 차트에서도 좋은 성과를 보이고 있습니다.
+                    </p>
+                    <div class="text-sm text-gray-400">2024년 2월</div>
+                </div>
+
+                <!-- News Card 6 -->
+                <div class="glass-card p-8 rounded-2xl card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-korea-blue to-korea-red rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🎭</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="px-3 py-1 bg-korea-blue/20 text-korea-blue text-sm rounded-full font-medium">연기 활동</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-korea-blue">아이브 안유진, 드라마 '마이 데몬' 출연</h3>
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        IVE의 안유진이 드라마 '마이 데몬'에 출연하여 연기자로서의 새로운 도전을 시작했습니다. 
+                        자연스러운 연기와 매력적인 캐릭터 연기로 시청자들의 호평을 받고 있습니다.
+                    </p>
+                    <div class="text-sm text-gray-400">2024년 1월</div>
+                </div>
+            </div>
+
+            <!-- Trending Topics -->
+            <div class="mt-16 text-center">
+                <h3 class="text-2xl font-bold mb-8 korea-text animate-on-scroll">🔥 현재 트렌딩</h3>
+                <div class="flex flex-wrap justify-center gap-4 stagger-animation">
+                    <div class="glass-effect px-6 py-3 rounded-full text-center">
+                        <div class="text-2xl mb-2">🎵</div>
+                        <div class="font-semibold text-korea-red">BTS 지민</div>
+                        <div class="text-sm text-gray-400">솔로 앨범 'FACE'</div>
+                    </div>
+                    <div class="glass-effect px-6 py-3 rounded-full text-center">
+                        <div class="text-2xl mb-2">💃</div>
+                        <div class="font-semibold text-korea-blue">NewJeans</div>
+                        <div class="text-sm text-gray-400">빌보드 수상</div>
+                    </div>
+                    <div class="glass-effect px-6 py-3 rounded-full text-center">
+                        <div class="text-2xl mb-2">🌍</div>
+                        <div class="font-semibold text-korea-red">BLACKPINK</div>
+                        <div class="text-sm text-gray-400">월드투어 완료</div>
+                    </div>
+                    <div class="glass-effect px-6 py-3 rounded-full text-center">
+                        <div class="text-2xl mb-2">🎬</div>
+                        <div class="font-semibold text-korea-blue">IVE</div>
+                        <div class="text-sm text-gray-400">'I AM' 컴백</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Glassmorphism -->
+    <footer class="relative z-30 py-16 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="glass-effect rounded-2xl p-8 animate-on-scroll">
+                <div class="text-3xl font-bold korea-text mb-6">🎵 K팝 소개</div>
+                <p class="text-gray-400 mb-8 max-w-2xl mx-auto">
+                    한국 대중음악의 아름다움을 전 세계에 알리는 K팝 소개 페이지입니다. 
+                    음악을 통해 세계를 연결하는 K팝의 매력을 경험해보세요.
+                </p>
+                <div class="flex justify-center space-x-6 text-gray-400">
+                    <a href="#" class="hover:text-korea-red transition-colors duration-300">홈</a>
+                    <a href="#" class="hover:text-korea-red transition-colors duration-300">소개</a>
+                    <a href="#" class="hover:text-korea-red transition-colors duration-300">연락처</a>
+                    <a href="#" class="hover:text-korea-red transition-colors duration-300">개인정보처리방침</a>
+                </div>
+                <div class="mt-8 pt-8 border-t border-white/20 text-gray-500">
+                    <p>&copy; 2024 K팝 소개 페이지. 모든 권리 보유.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animate-on-scroll class
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Observe all elements with stagger-animation class
+        document.querySelectorAll('.stagger-animation').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add parallax effect to background elements
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallaxElements = document.querySelectorAll('.fixed');
+                
+                parallaxElements.forEach(element => {
+                    const speed = 0.5;
+                    element.style.transform = `translateY(${scrolled * speed}px)`;
+                });
+            });
+
+            // Add entrance animation for page load
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Add CSS for page load animation
+        document.head.insertAdjacentHTML('beforeend', `
+            <style>
+                body {
+                    opacity: 0;
+                    transition: opacity 1s ease-in-out;
+                }
+            </style>
+        `);
+    </script>
+</body>
+</html>
